@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Baby 💜</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6d9ff;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Container */
+.box {
+    background: rgba(255,255,255,0.95);
+    width: 90%;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+/* Input */
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: 1px solid gray;
+    margin: 10px 0;
+}
+
+/* Buttons */
+button {
+    background: #b084ff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+}
+button:hover {
+    background: #9a6bff;
+}
+
+#clue { color: purple; font-size:14px; margin-top:10px; }
+
+/* Pixel Chow Chow container */
+#chowchow {
+    display: grid;
+    grid-template-columns: repeat(16,10px);
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Each pixel */
+.pixel { width:10px; height:10px; }
+
+/* Colors */
+.brown { background:#d99b6c; }
+.dark { background:#6b3e26; }
+.white { background:#fff; }
+.black { background:#000; }
+
+/* Floating pixel cat */
+.float {
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation: floatUp 5s linear infinite;
+    background: #ff69b4; /* pink cat pixel */
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity:1;}
+    100% { transform: translateY(-10vh); opacity:0;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- PASSWORD -->
+<div class="box" id="login">
+<h2>🔒 Enter Password</h2>
+<input type="password" id="pass" placeholder="Password">
+<br>
+<button onclick="checkPass()">Enter</button>
+<p id="clue"></p>
+
+<!-- Pixel Chow Chow -->
+<div id="chowchow">
+<!-- Simple small Chow Chow pixel -->
+<div class="pixel brown"></div><div class="pixel brown"></div><div class="pixel brown"></div><div class="pixel brown"></div>
+<div class="pixel brown"></div><div class="pixel dark"></div><div class="pixel dark"></div><div class="pixel brown"></div>
+<div class="pixel brown"></div><div class="pixel brown"></div><div class="pixel brown"></div><div class="pixel brown"></div>
+
+<div class="pixel brown"></div><div class="pixel dark"></div><div class="pixel dark"></div><div class="pixel brown"></div>
+<div class="pixel dark"></div><div class="pixel white"></div><div class="pixel white"></div><div class="pixel dark"></div>
+<div class="pixel brown"></div><div class="pixel dark"></div><div class="pixel dark"></div><div class="pixel brown"></div>
+
+<!-- add more rows as needed for simple pixel Chow Chow -->
+</div>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="box" id="q1" style="display:none;">
+<h2>Can I ask u something? 💜</h2>
+<button id="yes1" onclick="next()">Yes 🥺</button>
+<button onclick="growYes1()">No 🙄</button>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="box" id="q2" style="display:none;">
+<h2>Can I be your Valentine? 💌</h2>
+<button id="yes2" onclick="final()">Yes 😍</button>
+<button onclick="growYes2()">No 😤</button>
+</div>
+
+<!-- FINAL LSM -->
+<div class="box" id="final" style="display:none;">
+<h2>YAYYYY 🥹💖</h2>
+<p>
+Thank you baby for saying yes 💜<br><br>
+I’m really happy you’re here with me. I hope we can have many more special moments together.  
+I appreciate you so much, and I’ll always support you in everything you do.<br><br>
+I hope more Valentines with you in the future, side by side.  
+Happy Valentine’s baby 🫶💌
+</p>
+</div>
+
+<script>
+let tries = 0;
+let password = "041211";
+
+function checkPass(){
+  let input = document.getElementById("pass").value;
+  if(input === password){
+    document.getElementById("login").style.display="none";
+    document.getElementById("q1").style.display="block";
+    startFloatingPixels();
+  } else {
+    tries++;
+    if(tries>=2) document.getElementById("clue").innerText = "Clue: your birthday 🎂";
+    alert("Wrong password 😅");
+  }
+}
+
+/* Floating pixel cat animation */
+function startFloatingPixels(){
+  setInterval(()=>{
+    let pix = document.createElement("div");
+    pix.className="float";
+    pix.style.left = Math.random()*100+"vw";
+    document.body.appendChild(pix);
+    setTimeout(()=>{pix.remove();},5000);
+  },300);
+}
+
+/* QUESTION 1 */
+let size1 = 1;
+function growYes1(){
+  size1 += 0.3;
+  document.getElementById("yes1").style.transform="scale("+size1+")";
+}
+function next(){
+  document.getElementById("q1").style.display="none";
+  document.getElementById("q2").style.display="block";
+}
+
+/* QUESTION 2 */
+let size2 = 1;
+function growYes2(){
+  size2 += 0.3;
+  document.getElementById("yes2").style.transform="scale("+size2+")";
+}
+function final(){
+  document.getElementById("q2").style.display="none";
+  document.getElementById("final").style.display="block";
+}
+</script>
+
+</body>
+</html>
